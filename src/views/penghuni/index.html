@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, csrf %}{% block title %}Data Penghuni{% endblock %}
+{% block content %}<div class="crumb">Home › Penghuni › Data Penghuni</div><h1>Data Penghuni</h1>
+{% if user().role == 'admin' %}<p class="bar"><a class="btn" href="{{ url_for('penghuni.tambah') }}">+ Tambah Data</a></p>{% endif %}
+<div class="tw"><table><tr><th>Nama</th><th>Kamar</th><th>No. HP</th><th>Alamat Asal</th><th>Tgl Masuk</th><th>Status</th>{% if user().role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
+{% for p in daftar %}<tr><td>{{ p.nama }}</td><td>{{ p.nomor_kamar }}</td><td>{{ p.no_hp }}</td><td>{{ p.alamat_asal or '-' }}</td><td>{{ p.tanggal_masuk|tgl }}</td><td>{{ badge(p.status_penghuni) }}</td>
+{% if user().role == 'admin' %}<td><a href="{{ url_for('penghuni.ubah', id_penghuni=p.id_penghuni) }}">Ubah</a> |
+<form class="inl" method="post" action="{{ url_for('penghuni.hapus', id_penghuni=p.id_penghuni) }}" onsubmit="return confirm('Hapus data {{ p.nama }}?')">{{ csrf() }}<button class="lnk" type="submit">Hapus</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="7">Belum ada data penghuni.</td></tr>{% endfor %}</table></div>{% endblock %}

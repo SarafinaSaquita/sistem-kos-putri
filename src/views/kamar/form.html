@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import field, csrf %}{% block title %}{{ judul }}{% endblock %}
+{% block content %}<div class="crumb">Home › Kamar › {{ judul }}</div><h1>{{ judul }}</h1>
+<form method="post" class="f card">{{ csrf() }}
+{{ field('Nomor Kamar *', 'nomor_kamar', k.nomor_kamar, errors, ph='Contoh: A06') }}
+{{ field('Harga Sewa per Bulan (Rp) *', 'harga_sewa', k.harga_sewa, errors, ph='700000', extra='inputmode="numeric"') }}
+{{ field('Fasilitas', 'fasilitas', k.fasilitas, errors, ph='Kasur, lemari, meja') }}
+<div><button class="btn" type="submit">Simpan Data</button> <a class="btn s" href="{{ url_for('kamar.index') }}">Batal</a></div></form>{% endblock %}

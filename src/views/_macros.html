@@ -1,0 +1,6 @@
+{% macro field(label, name, value, errors, type='text', ph='', extra='') -%}
+<label>{{ label }}<input type="{{ type }}" name="{{ name }}" value="{{ value }}" placeholder="{{ ph }}" {{ extra|safe }}>
+{%- if errors and errors.get(name) %}<span class="err">{{ errors[name] }}</span>{% endif %}</label>
+{%- endmacro %}
+{% macro csrf() -%}<input type="hidden" name="_csrf" value="{{ csrf_token() }}">{%- endmacro %}
+{% macro badge(status) -%}<span class="b {{ 'ok' if status in ('lunas','tersedia','aktif','disetujui') else ('e' if status in ('belum dibayar','ditolak') else ('w' if status == 'menunggu' else '')) }}">{{ status|capitalize }}</span>{%- endmacro %}

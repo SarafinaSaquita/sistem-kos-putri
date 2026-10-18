@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import field, csrf %}{% block title %}{{ judul }}{% endblock %}
+{% block content %}<div class="crumb">Home › Penghuni › {{ judul }}</div><h1>{{ judul }}</h1>
+<form method="post" class="f card">{{ csrf() }}
+{{ field('Nama Lengkap *', 'nama', p.nama, errors, ph='Nama sesuai KTP') }}
+{{ field('No. HP *', 'no_hp', p.no_hp, errors, ph='08xxxxxxxxxx', extra='inputmode="numeric"') }}
+<label>Kamar *<select name="id_kamar"><option value="">- Pilih kamar -</option>
+{% for k in daftar_kamar %}<option value="{{ k.id_kamar }}" {{ 'selected' if p.id_kamar|string == k.id_kamar|string }}>{{ k.nomor_kamar }} · {{ k.harga_sewa|rupiah }}</option>{% endfor %}</select>
+{% if errors.id_kamar %}<span class="err">{{ errors.id_kamar }}</span>{% endif %}</label>
+{{ field('Alamat Asal', 'alamat_asal', p.alamat_asal, errors, ph='Kota/kabupaten asal') }}
+{{ field('Tanggal Masuk *', 'tanggal_masuk', p.tanggal_masuk|iso, errors, type='date') }}
+{% if id_penghuni %}<label>Status<select name="status_penghuni">{% for s in status %}<option value="{{ s }}" {{ 'selected' if p.status_penghuni == s }}>{{ s|capitalize }}</option>{% endfor %}</select></label>
+{% else %}<input type="hidden" name="status_penghuni" value="aktif">{% endif %}
+<div><button class="btn" type="submit">Simpan Data</button> <a class="btn s" href="{{ url_for('penghuni.index') }}">Batal</a></div></form>{% endblock %}

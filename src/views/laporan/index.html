@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Laporan Pembayaran{% endblock %}
+{% block content %}<div class="crumb">Home › Laporan › Laporan Pembayaran</div><h1>Laporan Pembayaran</h1>
+<form method="get" class="bar"><label class="row">Periode <input type="month" name="periode" value="{{ p }}"></label>
+<span><button class="btn" type="submit">Tampilkan</button> <a class="btn s" href="{{ url_for('laporan.ekspor', periode=p) }}">Ekspor CSV</a></span></form>
+<div class="cards"><div class="card"><small>Total Diterima</small><strong>{{ total|rupiah }}</strong></div><div class="card"><small>Jumlah Pembayaran</small><strong>{{ n }}</strong></div></div>
+{% if daftar %}<div class="tw"><table><tr><th>Penghuni</th><th>Kamar</th><th>Periode Tagihan</th><th>Tanggal</th><th>Metode</th><th>Jumlah</th></tr>
+{% for b in daftar %}<tr><td>{{ b.nama }}</td><td>{{ b.nomor_kamar }}</td><td>{{ b.periode }}</td><td>{{ b.tanggal_pembayaran|tgl }}</td><td>{{ b.metode_pembayaran|capitalize }}</td><td>{{ b.jumlah_bayar|rupiah }}</td></tr>{% endfor %}</table></div>
+{% else %}<p>Belum ada pembayaran pada periode ini.</p>{% endif %}{% endblock %}

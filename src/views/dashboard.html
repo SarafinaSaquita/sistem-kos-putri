@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}{% block title %}Dashboard{% endblock %}
+{% block content %}<div class="crumb">Home › Dashboard</div><h1>Dashboard</h1>
+<div class="cards">
+<div class="card"><small>Total Kamar</small><strong>{{ jml_kamar }}</strong></div>
+<div class="card"><small>Penghuni Aktif</small><strong>{{ jml_penghuni }}</strong></div>
+<div class="card"><small>Tagihan Belum Dibayar</small><strong>{{ belum|length }}</strong></div>
+<div class="card"><small>Menunggu Verifikasi</small><strong>{{ menunggu }}</strong></div>
+<div class="card"><small>Pemasukan Bulan Ini</small><strong>{{ pemasukan|rupiah }}</strong></div></div>
+{% if user().role == 'admin' %}<p><a class="btn" href="{{ url_for('penghuni.tambah') }}">+ Tambah Penghuni</a>
+<a class="btn s" href="{{ url_for('tagihan.index') }}">Lihat Tagihan</a>
+{% if menunggu %}<a class="btn s" href="{{ url_for('pembayaran.verifikasi') }}">Verifikasi Pembayaran ({{ menunggu }})</a>{% endif %}</p>{% endif %}
+<h3>Tagihan Belum Dibayar</h3>
+{% if belum %}<div class="tw"><table><tr><th>Penghuni</th><th>Kamar</th><th>Periode</th><th>Jumlah</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th></tr>
+{% for t in belum %}<tr><td>{{ t.nama }}</td><td>{{ t.nomor_kamar }}</td><td>{{ t.periode }}</td><td>{{ t.jumlah_tagihan|rupiah }}</td><td>{{ t.tanggal_jatuh_tempo|tgl }}</td>
+<td>{% if t.status_bayar == 'menunggu' %}{{ badge('menunggu') }}{% else %}{{ badge('belum dibayar') }}{% endif %}</td>
+<td>{% if user().role == 'admin' and t.status_bayar != 'menunggu' %}<a class="btn" href="{{ url_for('pembayaran.bayar', id_tagihan=t.id_tagihan) }}">Catat Pembayaran</a>{% elif t.status_bayar == 'menunggu' and user().role == 'admin' %}<a class="btn s" href="{{ url_for('pembayaran.verifikasi') }}">Verifikasi</a>{% else %}-{% endif %}</td></tr>{% endfor %}</table></div>
+{% else %}<p>Semua tagihan sudah lunas.</p>{% endif %}{% endblock %}

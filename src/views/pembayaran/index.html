@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}{% block title %}Data Pembayaran{% endblock %}
+{% block content %}<div class="crumb">Home › Pembayaran › Data Pembayaran</div><h1>Data Pembayaran</h1>
+<div class="tw"><table><tr><th>ID</th><th>Penghuni</th><th>Periode</th><th>Tanggal</th><th>Metode</th><th>Jumlah</th><th>Verifikasi</th><th>Diverifikasi oleh</th><th>Catatan</th><th>Bukti</th></tr>
+{% for b in daftar %}<tr><td>B{{ '%03d'|format(b.id_pembayaran) }}</td><td>{{ b.nama }}</td><td>{{ b.periode }}</td><td>{{ b.tanggal_pembayaran|tgl }}</td><td>{{ b.metode_pembayaran|capitalize }}</td><td>{{ b.jumlah_bayar|rupiah }}</td><td>{{ badge(b.status_verifikasi) }}</td><td>{{ b.verifikator or '-' }}</td><td>{{ b.catatan_verifikasi or '-' }}</td>
+<td>{% if b.bukti_pembayaran %}<a href="{{ url_for('pembayaran.bukti', nama=b.bukti_pembayaran) }}" target="_blank">Lihat</a>{% else %}-{% endif %}</td></tr>
+{% else %}<tr><td colspan="10">Belum ada pembayaran.</td></tr>{% endfor %}</table></div>{% endblock %}
