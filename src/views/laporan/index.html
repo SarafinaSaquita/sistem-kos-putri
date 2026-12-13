@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Laporan Pembayaran{% endblock %}
+{% block content %}<div class="crumb noprint">Home › Laporan › Laporan Pembayaran</div>
+<h1>Laporan Pembayaran dan Tunggakan</h1>
+<p class="lead">Periode: <b>{{ p|periode_id }}</b></p>
+<form method="get" class="bar noprint"><label class="row">Periode <input type="month" name="periode" value="{{ p }}"></label>
+<span><button class="btn" type="submit">Tampilkan</button> <a class="btn s" href="{{ url_for('laporan.ekspor', periode=p) }}">Ekspor CSV</a> <button class="btn s" type="button" onclick="window.print()">Cetak</button></span></form>
+<div class="cards">
+<div class="card"><small>Total Diterima</small><strong>{{ total|rupiah }}</strong></div>
+<div class="card"><small>Jumlah Pembayaran</small><strong>{{ n }}</strong></div>
+<div class="card"><small>Tagihan Jatuh Tempo</small><strong>{{ rekap.n }}</strong><span class="mut">{{ rekap.lunas|int }} lunas{% if rekap.n %} ({{ (rekap.lunas * 100 / rekap.n)|round|int }}%){% endif %}, nilai {{ rekap.total|rupiah }}</span></div>
+<div class="card warn"><small>Tunggakan (kondisi saat ini)</small><strong>{{ total_tunggakan|rupiah }}</strong><span class="mut">{{ tunggakan|length }} tagihan</span></div></div>
+<h3>Penerimaan per Metode</h3>
+{% if metode %}<div class="tw"><table><tr><th>Metode</th><th>Jumlah Transaksi</th><th>Total</th></tr>
+{% for m in metode %}<tr><td>{{ m.metode|capitalize }}</td><td>{{ m.n }}</td><td>{{ m.total|rupiah }}</td></tr>{% endfor %}
+<tr><th>Total</th><th>{{ n }}</th><th>{{ total|rupiah }}</th></tr></table></div>{% else %}<p>Belum ada pembayaran pada periode ini.</p>{% endif %}
+<h3>Daftar Pembayaran</h3>
+{% if daftar %}<div class="tw"><table><tr><th>Penghuni</th><th>Kamar</th><th>Periode Tagihan</th><th>Tanggal</th><th>Metode</th><th>Jumlah</th></tr>
+{% for b in daftar %}<tr><td>{{ b.nama }}</td><td>{{ b.nomor_kamar }}</td><td>{{ b.periode }}</td><td>{{ b.tanggal_pembayaran|tgl }}</td><td>{{ b.metode_pembayaran|capitalize }}</td><td>{{ b.jumlah_bayar|rupiah }}</td></tr>{% endfor %}</table></div>
+{% else %}<p>Belum ada pembayaran pada periode ini.</p>{% endif %}
+<h3>Tunggakan sampai akhir periode</h3>
+{% if tunggakan %}<div class="tw"><table><tr><th>Penghuni</th><th>Kamar</th><th>Periode Tagihan</th><th>Jatuh Tempo</th><th>Jumlah</th></tr>
+{% for t in tunggakan %}<tr><td>{{ t.nama }}</td><td>{{ t.nomor_kamar }}</td><td>{{ t.periode }}</td><td>{{ t.tanggal_jatuh_tempo|tgl }}</td><td>{{ t.jumlah_tagihan|rupiah }}</td></tr>{% endfor %}
+<tr><th colspan="4">Total tunggakan</th><th>{{ total_tunggakan|rupiah }}</th></tr></table></div>{% else %}<p>Tidak ada tunggakan.</p>{% endif %}{% endblock %}

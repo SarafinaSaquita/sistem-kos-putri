@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}{% block title %}Verifikasi Pembayaran{% endblock %}
+{% block content %}<div class="crumb">Home › Pembayaran › Verifikasi</div><h1>Verifikasi Pembayaran</h1>
+<p class="mut">Pembayaran yang dikirim penghuni baru dianggap sah setelah Anda menyetujuinya. Periksa bukti, jumlah, dan tanggal.</p>
+{% for b in daftar %}<div class="card info" style="max-width:760px">
+<small>B{{ '%03d'|format(b.id_pembayaran) }} · Tagihan {{ b.periode }} · dikirim {{ b.tanggal_pembayaran|tgl }}</small>
+<strong>{{ b.nama }} (Kamar {{ b.nomor_kamar }})</strong>
+<p>Jumlah dibayar <b>{{ b.jumlah_bayar|rupiah }}</b> dari tagihan {{ b.jumlah_tagihan|rupiah }} · Metode <b>{{ b.metode_pembayaran|capitalize }}</b> ·
+Bukti: {% if b.bukti_pembayaran %}<a href="{{ url_for('pembayaran.bukti', nama=b.bukti_pembayaran) }}" target="_blank">Lihat bukti</a>{% else %}-{% endif %}</p>
+<div class="aksi">
+<form method="post" action="{{ url_for('pembayaran.setujui', id_pembayaran=b.id_pembayaran) }}" class="inl">{{ csrf() }}<button class="btn" type="submit">Setujui</button></form>
+<form method="post" action="{{ url_for('pembayaran.tolak', id_pembayaran=b.id_pembayaran) }}" class="inl">{{ csrf() }}
+<input name="catatan" placeholder="Alasan penolakan (wajib jika ditolak)" style="width:260px" maxlength="255"><button class="btn s" type="submit">Tolak</button></form></div></div>
+{% else %}<p>Tidak ada pembayaran yang menunggu verifikasi.</p>{% endfor %}{% endblock %}

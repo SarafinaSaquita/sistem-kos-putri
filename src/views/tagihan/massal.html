@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_macros.html" import field, csrf %}{% block title %}Buat Tagihan Bulanan{% endblock %}
+{% block content %}<div class="crumb">Home › Tagihan › Buat Tagihan Bulanan</div><h1>Buat Tagihan Bulanan</h1>
+<p class="mut">Membuat tagihan satu periode untuk semua penghuni aktif. Nominal diambil dari harga sewa kamar masing-masing. Penghuni yang sudah punya tagihan periode itu dilewati.</p>
+<form method="post" class="f card">{{ csrf() }}
+{{ field('Periode *', 'periode', d.periode, errors, ph='Contoh: Desember 2026') }}
+{{ field('Tanggal Jatuh Tempo *', 'jatuh_tempo', d.jatuh_tempo, errors, type='date') }}
+<div><button class="btn" type="submit">Buat Tagihan</button> <a class="btn s" href="{{ url_for('tagihan.index') }}">Batal</a></div></form>
+<h3>Penghuni yang akan ditagih ({{ aktif|length }})</h3>
+<div class="tw"><table><tr><th>Penghuni</th><th>Kamar</th><th>Nominal</th></tr>
+{% for p in aktif %}<tr><td>{{ p.nama }}</td><td>{{ p.nomor_kamar }}</td><td>{{ harga[p.id_penghuni]|rupiah }}</td></tr>{% else %}<tr><td colspan="3">Belum ada penghuni aktif.</td></tr>{% endfor %}</table></div>{% endblock %}

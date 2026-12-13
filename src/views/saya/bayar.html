@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import field, csrf %}{% block title %}Bayar Tagihan{% endblock %}
+{% block content %}<div class="crumb">Home › Beranda Saya › Bayar Tagihan</div><h1>Bayar Tagihan</h1>
+<div class="card info"><small>Tagihan {{ t.periode }} · jatuh tempo {{ t.tanggal_jatuh_tempo|tgl }}</small><strong>{{ t.jumlah_tagihan|rupiah }}</strong>Kamar {{ t.nomor_kamar }}</div>
+<form method="post" enctype="multipart/form-data" class="f card">{{ csrf() }}
+<label>Metode Pembayaran<select name="metode">{% for m in metode %}<option value="{{ m }}" {{ 'selected' if d.metode == m }}>{{ m|capitalize }}</option>{% endfor %}</select>
+{% if errors.metode %}<span class="err">{{ errors.metode }}</span>{% endif %}</label>
+{{ field('Jumlah Bayar (Rp) *', 'jumlah', t.jumlah_tagihan|int, errors, extra='inputmode="numeric"') }}
+{{ field('Tanggal Pembayaran *', 'tanggal', d.tanggal, errors, type='date') }}
+<label>Bukti Pembayaran * (JPG, PNG, atau PDF, maks. 2 MB)<input type="file" name="bukti" accept=".jpg,.jpeg,.png,.pdf">
+{% if errors.bukti %}<span class="err">{{ errors.bukti }}</span>{% endif %}</label>
+<p class="mut">Setelah dikirim, pembayaran akan diperiksa admin. Tagihan menjadi lunas setelah disetujui.</p>
+<div><button class="btn" type="submit">Kirim Pembayaran</button> <a class="btn s" href="{{ url_for('saya.index') }}">Batal</a></div></form>{% endblock %}

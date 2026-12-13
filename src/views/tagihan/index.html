@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}{% block title %}Data Tagihan{% endblock %}
+{% block content %}<div class="crumb">Home › Tagihan › Data Tagihan</div><h1>Data Tagihan</h1>
+<form method="get" class="filter"><label>Cari<input name="q" value="{{ q }}" placeholder="Nama penghuni atau kamar"></label>
+<label>Status<select name="status"><option value="">Semua</option>{% for v, l in [('belum dibayar','Belum dibayar'),('menunggu','Menunggu verifikasi'),('lewat','Lewat jatuh tempo'),('lunas','Lunas')] %}<option value="{{ v }}" {{ 'selected' if status == v }}>{{ l }}</option>{% endfor %}</select></label>
+<label>Periode<select name="periode"><option value="">Semua</option>{% for p in periodes %}<option {{ 'selected' if per == p }}>{{ p }}</option>{% endfor %}</select></label>
+<button class="btn" type="submit">Terapkan</button><a class="btn s" href="{{ url_for('tagihan.index') }}">Reset</a></form>
+{% if user().role == 'admin' %}<p class="bar"><span><a class="btn s" href="{{ url_for('tagihan.tambah') }}">+ Buat Tagihan</a> <a class="btn s" href="{{ url_for('tagihan.massal') }}">+ Buat Tagihan Bulanan</a></span></p>{% endif %}
+<div class="tw"><table><tr><th>Penghuni</th><th>Kamar</th><th>Periode</th><th>Jumlah</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th></tr>
+{% for t in daftar %}<tr><td>{{ t.nama }}</td><td>{{ t.nomor_kamar }}</td><td>{{ t.periode }}</td><td>{{ t.jumlah_tagihan|rupiah }}</td><td>{{ t.tanggal_jatuh_tempo|tgl }}</td>
+<td>{% if t.status_tagihan != 'lunas' and t.status_bayar == 'menunggu' %}{{ badge('menunggu') }}{% else %}{{ badge(t.status_tagihan) }}{% endif %}</td>
+<td>{% if t.status_tagihan == 'lunas' %}-{% elif t.status_bayar == 'menunggu' and user().role == 'admin' %}<a class="btn s" href="{{ url_for('pembayaran.verifikasi') }}">Verifikasi</a>{% elif user().role == 'admin' %}<a class="btn" href="{{ url_for('pembayaran.bayar', id_tagihan=t.id_tagihan) }}">Catat Pembayaran</a>{% else %}-{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">Tidak ada tagihan yang sesuai.</td></tr>{% endfor %}</table></div>{% endblock %}

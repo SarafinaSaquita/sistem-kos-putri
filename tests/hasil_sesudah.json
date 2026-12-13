@@ -1,0 +1,209 @@
+[
+ {
+  "id": "TC-01",
+  "ts": "TS-01",
+  "jenis": "Positive",
+  "input": "Username alya dan password benar",
+  "expected": "Masuk ke dashboard",
+  "actual": "Dashboard tampil setelah login",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-02",
+  "ts": "TS-01",
+  "jenis": "Negative",
+  "input": "Username alya, password salah",
+  "expected": "Ditolak dengan pesan error",
+  "actual": "Pesan “Username atau password salah.” tampil",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-03",
+  "ts": "TS-01",
+  "jenis": "Negative",
+  "input": "Membuka /kamar/ tanpa login",
+  "expected": "Dialihkan ke halaman login",
+  "actual": "Dialihkan ke /login",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-04",
+  "ts": "TS-02",
+  "jenis": "Positive",
+  "input": "Tambah kamar A06, harga 800000",
+  "expected": "Tersimpan dengan status Tersedia",
+  "actual": "Kamar A06 tersimpan, status tersedia",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-05",
+  "ts": "TS-02",
+  "jenis": "Boundary",
+  "input": "Harga sewa 99999 (batas bawah − 1)",
+  "expected": "Ditolak (minimal Rp 100.000)",
+  "actual": "Ditolak dengan pesan harga minimal",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-06",
+  "ts": "TS-02",
+  "jenis": "Boundary",
+  "input": "Harga sewa 100000 (tepat batas bawah)",
+  "expected": "Diterima",
+  "actual": "Kamar A07 tersimpan",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-07",
+  "ts": "TS-02",
+  "jenis": "Negative",
+  "input": "Nomor kamar A01 (sudah ada)",
+  "expected": "Ditolak karena duplikat",
+  "actual": "Pesan “Nomor kamar A01 sudah digunakan.”",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-08",
+  "ts": "TS-02",
+  "jenis": "Negative",
+  "input": "Hapus kamar A01 yang memiliki penghuni",
+  "expected": "Ditolak (BR-06)",
+  "actual": "Ditolak, kamar A01 tetap ada",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-09",
+  "ts": "TS-03",
+  "jenis": "Positive",
+  "input": "Tambah penghuni valid ke kamar A06",
+  "expected": "Tersimpan; kamar A06 menjadi Terisi",
+  "actual": "Penghuni tersimpan, status kamar terisi",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-10",
+  "ts": "TS-03",
+  "jenis": "Boundary",
+  "input": "No. HP 8 digit (batas minimal 9)",
+  "expected": "Ditolak",
+  "actual": "Pesan “No. HP harus berupa angka, 9 sampai 14 digit.”",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-11",
+  "ts": "TS-04",
+  "jenis": "Positive",
+  "input": "Buat tagihan bulanan Desember 2026",
+  "expected": "Satu tagihan per penghuni aktif, nominal = harga kamar",
+  "actual": "5 tagihan dibuat dengan nominal sesuai harga kamar",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-12",
+  "ts": "TS-04",
+  "jenis": "Negative",
+  "input": "Tagihan periode Oktober 2026 untuk penghuni 1 (sudah ada)",
+  "expected": "Ditolak (BR-02)",
+  "actual": "Pesan “Tagihan periode ... sudah ada.”",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-13",
+  "ts": "TS-05",
+  "jenis": "Positive",
+  "input": "Penghuni kirim pembayaran: transfer, Rp 700.000, bukti JPG",
+  "expected": "Status Menunggu; tagihan belum lunas",
+  "actual": "Pembayaran menunggu verifikasi, tagihan belum lunas",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-14",
+  "ts": "TS-05",
+  "jenis": "Negative",
+  "input": "Jumlah bayar 500000 untuk tagihan 700000",
+  "expected": "Ditolak (BR-03)",
+  "actual": "Pesan jumlah harus sama dengan tagihan",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-15",
+  "ts": "TS-05",
+  "jenis": "Negative",
+  "input": "Transfer tanpa mengunggah bukti",
+  "expected": "Ditolak (BR-05)",
+  "actual": "Pesan bukti wajib diunggah",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-16",
+  "ts": "TS-05",
+  "jenis": "Positive",
+  "input": "Admin menyetujui pembayaran penghuni",
+  "expected": "Pembayaran disetujui, tagihan Lunas, admin tercatat",
+  "actual": "Disetujui oleh admin, tagihan lunas",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-17",
+  "ts": "TS-08",
+  "jenis": "Negative",
+  "input": "Penghuni membuka halaman pengelola dan tagihan penghuni lain",
+  "expected": "Ditolak (403 / 404)",
+  "actual": "Semua ditolak (403 dan 404)",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-18",
+  "ts": "TS-06",
+  "jenis": "Positive",
+  "input": "Membuat satu tagihan lewat jatuh tempo lalu membuka dashboard",
+  "expected": "Tagihan Belum Dibayar dan Lewat Jatuh Tempo = 1",
+  "actual": "Dashboard menampilkan 1 sesuai database",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-19",
+  "ts": "TS-07",
+  "jenis": "Positive",
+  "input": "Pembayaran menunggu verifikasi lalu laporan bulan berjalan",
+  "expected": "Pembayaran menunggu tidak dihitung; setelah disetujui dihitung",
+  "actual": "Awal Rp 0, menunggu Rp 0, disetujui Rp 700.000",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-20",
+  "ts": "TS-09",
+  "jenis": "Positive",
+  "input": "Tagihan bulanan → penghuni bayar → admin setujui → dashboard → laporan",
+  "expected": "Seluruh alur berjalan dan data muncul di dashboard dan laporan",
+  "actual": "Alur lengkap berjalan; dashboard dan laporan terbarui",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-21",
+  "ts": "TS-02",
+  "jenis": "Negative",
+  "input": "Harga sewa ditulis dengan desimal: 700.000,50",
+  "expected": "Ditolak karena format tidak valid",
+  "actual": "Ditolak dengan pesan format harga",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-22",
+  "ts": "TS-05",
+  "jenis": "Negative",
+  "input": "Admin mencatat pembayaran tunai bertanggal 01-01-2999",
+  "expected": "Ditolak karena tanggal melewati hari ini",
+  "actual": "Ditolak dengan pesan tanggal",
+  "status": "PASS"
+ },
+ {
+  "id": "TC-23",
+  "ts": "TS-04",
+  "jenis": "Boundary",
+  "input": "Periode 20 karakter (batas kolom) dan 21 karakter",
+  "expected": "20 karakter diterima, 21 karakter ditolak",
+  "actual": "20 diterima, 21 ditolak",
+  "status": "PASS"
+ }
+]

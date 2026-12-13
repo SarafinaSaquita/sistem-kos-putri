@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}{% block title %}Data Pembayaran{% endblock %}
+{% block content %}<div class="crumb">Home › Pembayaran › Data Pembayaran</div><h1>Data Pembayaran</h1>
+<form method="get" class="filter"><label>Cari<input name="q" value="{{ q }}" placeholder="Nama penghuni atau kamar"></label>
+<label>Verifikasi<select name="status"><option value="">Semua</option>{% for s in ['menunggu','disetujui','ditolak'] %}<option value="{{ s }}" {{ 'selected' if status == s }}>{{ s|capitalize }}</option>{% endfor %}</select></label>
+<label>Dari<input type="date" name="dari" value="{{ dari }}"></label><label>Sampai<input type="date" name="sampai" value="{{ sampai }}"></label>
+<button class="btn" type="submit">Terapkan</button><a class="btn s" href="{{ url_for('pembayaran.index') }}">Reset</a></form>
+<div class="tw"><table><tr><th>ID</th><th>Penghuni</th><th>Periode</th><th>Tanggal</th><th>Metode</th><th>Jumlah</th><th>Verifikasi</th><th>Diverifikasi oleh</th><th>Catatan</th><th>Bukti</th></tr>
+{% for b in daftar %}<tr><td>B{{ '%03d'|format(b.id_pembayaran) }}</td><td>{{ b.nama }}</td><td>{{ b.periode }}</td><td>{{ b.tanggal_pembayaran|tgl }}</td><td>{{ b.metode_pembayaran|capitalize }}</td><td>{{ b.jumlah_bayar|rupiah }}</td><td>{{ badge(b.status_verifikasi) }}</td><td>{{ b.verifikator or '-' }}</td><td>{{ b.catatan_verifikasi or '-' }}</td>
+<td>{% if b.bukti_pembayaran %}<a href="{{ url_for('pembayaran.bukti', nama=b.bukti_pembayaran) }}" target="_blank">Lihat</a>{% else %}-{% endif %}</td></tr>
+{% else %}<tr><td colspan="10">Tidak ada pembayaran yang sesuai.</td></tr>{% endfor %}</table></div>{% endblock %}

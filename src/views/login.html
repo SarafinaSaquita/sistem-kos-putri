@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}
+{% block title %}Login{% endblock %}
+{% block content %}<div class="card lgn"><h1>Kos Putri</h1><p class="mut">Masuk ke sistem pengelolaan kos putri.</p>
+<form method="post" class="f">{{ csrf() }}
+<label>Username<input name="username" value="{{ username }}" autocomplete="username" autofocus></label>
+<label>Password<input name="password" type="password" autocomplete="current-password"></label>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<button class="btn" type="submit">Login</button></form></div>{% endblock %}

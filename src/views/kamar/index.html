@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, csrf %}{% block title %}Data Kamar{% endblock %}
+{% block content %}<div class="crumb">Home › Kamar › Data Kamar</div><h1>Data Kamar</h1>
+<form method="get" class="filter"><label>Cari<input name="q" value="{{ q }}" placeholder="Nomor atau fasilitas"></label>
+<label>Status<select name="status"><option value="">Semua</option>{% for s in ['tersedia','terisi'] %}<option value="{{ s }}" {{ 'selected' if status == s }}>{{ s|capitalize }}</option>{% endfor %}</select></label>
+<button class="btn" type="submit">Terapkan</button><a class="btn s" href="{{ url_for('kamar.index') }}">Reset</a></form>
+{% if user().role == 'admin' %}<p class="bar"><a class="btn" href="{{ url_for('kamar.tambah') }}">+ Tambah Kamar</a></p>{% endif %}
+<div class="tw"><table><tr><th>Nomor Kamar</th><th>Harga Sewa</th><th>Fasilitas</th><th>Status</th>{% if user().role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
+{% for k in daftar %}<tr><td>{{ k.nomor_kamar }}</td><td>{{ k.harga_sewa|rupiah }}</td><td>{{ k.fasilitas or '-' }}</td><td>{{ badge(k.status_kamar) }}</td>
+{% if user().role == 'admin' %}<td><a href="{{ url_for('kamar.ubah', id_kamar=k.id_kamar) }}">Ubah</a> |
+<form class="inl" method="post" action="{{ url_for('kamar.hapus', id_kamar=k.id_kamar) }}" onsubmit="return confirm('Hapus kamar {{ k.nomor_kamar }}?')">{{ csrf() }}<button class="lnk" type="submit">Hapus</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="5">Tidak ada kamar yang sesuai.</td></tr>{% endfor %}</table></div>{% endblock %}

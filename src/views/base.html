@@ -1,0 +1,21 @@
+{% from "_macros.html" import csrf %}
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Kos Putri{% endblock %} - Sistem Pengelolaan Kos Putri</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header class="top"><span class="lg">K</span><b>Kos Putri</b>
+{% if user() %}<span class="sp"></span><span>{{ user().nama }} ({{ user().role|capitalize }})</span>
+<form method="post" action="{{ url_for('auth.logout') }}">{{ csrf() }}<button class="btn s" type="submit">Keluar</button></form>{% endif %}</header>
+{% if user() %}
+{% if user().role == 'penghuni' %}
+{% set menu = [('saya.index','Beranda Saya','saya'),('akun.password','Ganti Password','akun')] %}
+{% else %}
+{% set menu = [('dashboard.index','Dashboard','dashboard'),('kamar.index','Kamar','kamar'),('penghuni.index','Penghuni','penghuni'),('tagihan.index','Tagihan','tagihan'),('pembayaran.index','Pembayaran','pembayaran')] %}
+{% if user().role == 'admin' %}{% set menu = menu + [('pembayaran.verifikasi','Verifikasi','verifikasi')] %}{% endif %}
+{% set menu = menu + [('laporan.index','Laporan','laporan'),('akun.password','Ganti Password','akun')] %}
+{% endif %}
+<div class="app"><aside>{% for ep, lbl, bp in menu %}
+<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint == ep) or (request.blueprint == bp and bp not in ('pembayaran',)) }}">{{ lbl }}{% if bp == 'verifikasi' and jml_menunggu() %} <span class="b w">{{ jml_menunggu() }}</span>{% endif %}</a>{% endfor %}</aside><main>
+{% else %}<div class="app one"><main>{% endif %}
+{% with pesan = get_flashed_messages(with_categories=true) %}{% for kat, m in pesan %}<div class="flash {{ kat }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main></div></body></html>

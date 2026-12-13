@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import field, csrf %}{% block title %}Buat Tagihan{% endblock %}
+{% block content %}<div class="crumb">Home › Tagihan › Buat Tagihan</div><h1>Buat Tagihan</h1>
+<form method="post" class="f card">{{ csrf() }}
+<label>Penghuni *<select name="id_penghuni" id="pg"><option value="">- Pilih penghuni -</option>
+{% for p in aktif %}<option value="{{ p.id_penghuni }}" data-harga="{{ harga[p.id_penghuni] }}" {{ 'selected' if t.id_penghuni == p.id_penghuni|string }}>{{ p.nama }} ({{ p.nomor_kamar }})</option>{% endfor %}</select>
+{% if errors.id_penghuni %}<span class="err">{{ errors.id_penghuni }}</span>{% endif %}</label>
+{{ field('Periode *', 'periode', t.periode, errors, ph='Contoh: Desember 2026') }}
+{{ field('Jumlah Tagihan (Rp) *', 'jumlah', t.jumlah, errors, ph='Terisi otomatis dari harga kamar', extra='inputmode="numeric" id="jml"') }}
+{{ field('Tanggal Jatuh Tempo *', 'jatuh_tempo', t.jatuh_tempo, errors, type='date') }}
+<div><button class="btn" type="submit">Simpan Tagihan</button> <a class="btn s" href="{{ url_for('tagihan.index') }}">Batal</a></div></form>
+<script>document.getElementById('pg').addEventListener('change',function(){var o=this.selectedOptions[0];if(o&&o.dataset.harga)document.getElementById('jml').value=o.dataset.harga;});</script>{% endblock %}

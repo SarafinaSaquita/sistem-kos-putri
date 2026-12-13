@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}{% block title %}Status Pembayaran{% endblock %}
+{% block content %}<div class="crumb">Home › Tagihan › Status Pembayaran</div><h1>Status Pembayaran</h1>
+<div class="card info"><small>Tagihan {{ b.periode }} · B{{ '%03d'|format(b.id_pembayaran) }}</small><strong>{{ b.nama }} (Kamar {{ b.nomor_kamar }})</strong>Dibayar {{ b.jumlah_bayar|rupiah }} via {{ b.metode_pembayaran|capitalize }} pada {{ b.tanggal_pembayaran|tgl }}</div>
+<p>Status verifikasi: {{ badge(b.status_verifikasi) }} · Status tagihan: {{ badge('lunas') }}</p>
+<a class="btn" href="{{ url_for('tagihan.index') }}">Kembali ke Tagihan</a>{% endblock %}

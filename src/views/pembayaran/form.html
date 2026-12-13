@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import field, csrf %}{% block title %}Pembayaran Tagihan{% endblock %}
+{% block content %}<div class="crumb">Home › Tagihan › Pembayaran</div><h1>Pembayaran Tagihan</h1>
+<div class="card info"><small>Tagihan {{ t.periode }} · jatuh tempo {{ t.tanggal_jatuh_tempo|tgl }}</small><strong>{{ t.nama }} (Kamar {{ t.nomor_kamar }})</strong>Jumlah tagihan: {{ t.jumlah_tagihan|rupiah }}</div>
+<form method="post" enctype="multipart/form-data" class="f card">{{ csrf() }}
+<label>Metode Pembayaran<select name="metode">{% for m in metode %}<option value="{{ m }}" {{ 'selected' if d.metode == m }}>{{ m|capitalize }}</option>{% endfor %}</select>
+{% if errors.metode %}<span class="err">{{ errors.metode }}</span>{% endif %}</label>
+{{ field('Jumlah Bayar (Rp) *', 'jumlah', d.jumlah if d.jumlah is not none else '', errors, extra='inputmode="numeric"') }}
+{{ field('Tanggal Pembayaran *', 'tanggal', d.tanggal, errors, type='date') }}
+<label>Bukti Pembayaran (opsional untuk tunai)<input type="file" name="bukti" accept=".jpg,.jpeg,.png,.pdf">
+{% if d.bukti %}<span class="mut">File terpilih sebelumnya akan dipakai bila tidak diganti.</span>{% endif %}
+{% if errors.bukti %}<span class="err">{{ errors.bukti }}</span>{% endif %}</label>
+<div><button class="btn" type="submit">Lanjut ke Konfirmasi</button> <a class="btn s" href="{{ url_for('tagihan.index') }}">Batal</a></div></form>{% endblock %}

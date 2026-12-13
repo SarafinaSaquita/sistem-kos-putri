@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}{% block title %}Konfirmasi Pembayaran{% endblock %}
+{% block content %}<div class="crumb">Home › Tagihan › Konfirmasi</div><h1>Konfirmasi Pembayaran</h1>
+<div class="card info"><small>Tagihan {{ t.periode }}</small><strong>{{ t.nama }} (Kamar {{ t.nomor_kamar }})</strong>Jumlah tagihan: {{ t.jumlah_tagihan|rupiah }}</div>
+<p>Metode: <b>{{ d.metode|capitalize }}</b> · Jumlah: <b>{{ d.jumlah|rupiah }}</b> · Tanggal: <b>{{ d.tanggal|tgl }}</b> · Bukti: <b>{{ d.bukti or '-' }}</b></p>
+<p>Pastikan data sudah benar sebelum menyimpan.</p>
+<form method="post" class="inl">{{ csrf() }}<button class="btn" type="submit">Konfirmasi &amp; Simpan</button></form>
+<a class="btn s" href="{{ url_for('pembayaran.bayar', id_tagihan=t.id_tagihan) }}">Ubah</a>{% endblock %}
