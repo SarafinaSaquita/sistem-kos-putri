@@ -72,3 +72,6 @@ public/      static (css) dan uploads (bukti pembayaran)
 database/    schema.sql (referensi dari Modul 5)
 tests/       pengujian otomatis
 ```
+Tambah Password:
+from werkzeug.security import generate_password_hash
+password = generate_password_hash("Dina123")
